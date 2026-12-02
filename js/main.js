@@ -56,18 +56,23 @@
   /* ---------- Loader: tunggu semua frame selesai di-decode ---------- */
   const loaderBar = $('#loaderBar'), loaderPct = $('#loaderPct');
   let loaded = false;
-  let loadIdx = 0; // video yang ditunggu loader (bab yang sedang dilihat)
+  const MIN_LOADER_MS = 2500;   // loader tampil minimal segini
+  const MAX_LOADER_MS = 20000;  // pengaman: koneksi lambat tetap bisa masuk
+  const loaderStart = performance.now();
   function setProgress() {
     if (loaded) return;
-    const f = films[loadIdx];
-    const p = f.mode === 'video' ? 1 : clamp(f.lo.filter(Boolean).length / f.n);
+    // progres = frame dari SEMUA video yang sudah selesai di-render
+    const total = films.reduce((a, f) => a + f.n, 0);
+    const done = films.reduce((a, f) => a + (f.mode === 'video' ? f.n : f.lo.filter(Boolean).length), 0);
+    const p = clamp(done / total);
     loaderBar.style.transform = `scaleX(${p.toFixed(3)})`;
     loaderPct.textContent = Math.round(p * 100);
   }
   async function finishLoading() {
     if (loaded) return;
-    loaded = true;
     setProgress();
+    loaded = true;
+    await wait(Math.max(0, MIN_LOADER_MS - (performance.now() - loaderStart)));
     await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(500)]);
     await wait(250);
     measure();
@@ -76,7 +81,7 @@
     // teks hero muncul setelah loader mulai memudar
     setTimeout(() => document.body.classList.add('is-ready'), 350);
   }
-  setTimeout(finishLoading, 8000); // pengaman: koneksi lambat tetap bisa masuk
+  setTimeout(finishLoading, MAX_LOADER_MS);
 
   /* =========================================================
      1. DECODE FRAME DI BACKGROUND
@@ -248,20 +253,18 @@
       finishLoading();
       return;
     }
-    // bab yang sedang dilihat dulu, sisanya paralel di background
+    // loader menunggu SEMUA video selesai di-render, mulai dari bab yang sedang dilihat
     const cur = currentChapter();
-    loadIdx = cur;
     const run = async i => {
       try { await decodeFilm(films[i], i === cur ? showFilm : null); }
       catch (e) { console.warn('Decode gagal, pakai mode video:', SOURCES[i], e); useVideoFallback(films[i]); }
+      setProgress();
     };
-    await run(cur);          // loader hanya menunggu video bab ini
+    const queue = films.map((_, i) => i).sort((a, b) => (a - cur + 6) % 6 - (b - cur + 6) % 6);
+    const worker = async () => { while (queue.length) await run(queue.shift()); };
+    await Promise.all([worker(), worker(), worker()]); // 3 sekaligus
     showFilm();
     finishLoading();
-    // sisanya di background: urut dari bab terdekat, 2 sekaligus supaya scroll tetap ringan
-    const queue = films.map((_, i) => i).filter(i => i !== cur).sort((a, b) => (a - cur + 6) % 6 - (b - cur + 6) % 6);
-    const worker = async () => { while (queue.length) await run(queue.shift()); };
-    await Promise.all([worker(), worker()]);
   })();
 
   /* =========================================================
