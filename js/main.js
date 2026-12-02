@@ -21,12 +21,12 @@
   const FPS = 24;
   const isMobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const SOURCES = [
-    'puncak_villa_fog_720p.mp4',
-    'puncak_villa_sunrise_continuation_720p.mp4',
-    'puncak_villa_interior_720p.mp4',
-    'puncak_villa_bedroom_720p.mp4',
-    'puncak_villa_outdoor_amenities_720p.mp4',
-    'puncak_villa_evening_aerial_720p.mp4',
+    'assets/videos/01-fog.mp4',
+    'assets/videos/02-sunrise.mp4',
+    'assets/videos/03-interior.mp4',
+    'assets/videos/04-bedroom.mp4',
+    'assets/videos/05-outdoor.mp4',
+    'assets/videos/06-evening-aerial.mp4',
   ];
 
   const chapters = $$('.chapter');
