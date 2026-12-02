@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Villa Hakim — Villa Privat di Atas Kabut Puncak</title>
+    <meta
+      name="description"
+      content="Villa Hakim: villa privat di lereng Puncak, Bogor. Empat kamar, kolam infinity berpemanas, dan lembah pinus sejauh mata memandang."
+    />
+    <meta name="theme-color" content="#0c110f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-loading">
+    <!-- ============ LOADER (minimal) ============ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__mark">H</div>
+      <div class="loader__name">Villa Hakim</div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <div class="loader__pct"><span id="loaderPct">0</span>%</div>
+    </div>
+
+    <!-- ============ VIDEO STAGE (fixed background) ============ -->
+    <div class="stage" aria-hidden="true">
+      <canvas class="film" id="film"></canvas>
+      <canvas class="film film--ghost" id="ghost"></canvas>
+      <div class="stage__grade"></div>
+      <div class="stage__veil" id="veil"></div>
+      <div class="stage__grain"></div>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+      <a href="#kabut" class="nav__logo" data-goto="0">
+        <span class="nav__mark">H</span>
+        <span class="nav__word">Hakim</span>
+      </a>
+      <nav class="nav__links" aria-label="Navigasi utama">
+        <a href="#fajar" data-goto="1">Lokasi</a>
+        <a href="#ruang" data-goto="2">Interior</a>
+        <a href="#istirahat" data-goto="3">Kamar</a>
+        <a href="#alam" data-goto="4">Fasilitas</a>
+      </nav>
+      <a href="#senja" class="btn btn--ghost nav__cta" data-goto="5"
+        >Reservasi</a
+      >
+      <button
+        class="nav__burger"
+        id="burger"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <!-- ============ MENU MOBILE ============ -->
+    <div class="menu" id="menu" aria-hidden="true">
+      <ol class="menu__list">
+        <li>
+          <a href="#kabut" data-goto="0"><span>01</span>Beranda</a>
+        </li>
+        <li>
+          <a href="#fajar" data-goto="1"><span>02</span>Lokasi</a>
+        </li>
+        <li>
+          <a href="#ruang" data-goto="2"><span>03</span>Interior</a>
+        </li>
+        <li>
+          <a href="#istirahat" data-goto="3"><span>04</span>Kamar</a>
+        </li>
+        <li>
+          <a href="#alam" data-goto="4"><span>05</span>Fasilitas</a>
+        </li>
+        <li>
+          <a href="#senja" data-goto="5"><span>06</span>Reservasi</a>
+        </li>
+      </ol>
+      <p class="menu__foot">Puncak, Bogor · halo@villahakim.id</p>
+    </div>
+
+    <!-- ============ CHAPTER RAIL ============ -->
+    <aside class="rail" aria-label="Bab">
+      <ol id="rail">
+        <li>
+          <button data-goto="0">
+            <span class="rail__no">01</span
+            ><span class="rail__label">Kabut</span>
+          </button>
+        </li>
+        <li>
+          <button data-goto="1">
+            <span class="rail__no">02</span
+            ><span class="rail__label">Tiba</span>
+          </button>
+        </li>
+        <li>
+          <button data-goto="2">
+            <span class="rail__no">03</span
+            ><span class="rail__label">Ruang</span>
+          </button>
+        </li>
+        <li>
+          <button data-goto="3">
+            <span class="rail__no">04</span
+            ><span class="rail__label">Istirahat</span>
+          </button>
+        </li>
+        <li>
+          <button data-goto="4">
+            <span class="rail__no">05</span
+            ><span class="rail__label">Alam</span>
+          </button>
+        </li>
+        <li>
+          <button data-goto="5">
+            <span class="rail__no">06</span
+            ><span class="rail__label">Senja</span>
+          </button>
+        </li>
+      </ol>
+    </aside>
+
+    <!-- ============ HUD (bottom) ============ -->
+    <div class="hud" aria-hidden="true">
+      <div class="hud__count"><span id="hudNo">01</span><i>/</i>06</div>
+      <div class="hud__meta">
+        <div class="hud__name" id="hudName">Kabut Pagi</div>
+        <div class="hud__time">
+          <span id="hudCoord">06°42′S · 106°59′E</span
+          ><span class="hud__dot"></span><span id="hudTime">00:00</span>
+        </div>
+      </div>
+      <div class="hud__track"><span id="hudBar"></span></div>
+    </div>
+
+    <div class="scroll-progress"><span id="scrollBar"></span></div>
+
+    <main id="main">
+      <!-- 01 — KABUT (fog drone) -->
+      <section
+        class="chapter chapter--hero"
+        id="kabut"
+        data-chapter="0"
+        data-name="Kabut Pagi"
+        data-coord="06°42′S · 106°59′E"
+      >
+        <div class="hero">
+          <p class="eyebrow reveal" style="--d: 0.1s">
+            Puncak, Bogor · 1.400 mdpl
+          </p>
+          <h1 class="hero__title">
+            <span class="line"><span>Di atas kabut,</span></span>
+            <span class="line"
+              ><span><em>waktu melambat.</em></span></span
+            >
+          </h1>
+          <p class="hero__lead reveal" style="--d: 0.55s">
+            Villa privat di lereng Puncak. Empat kamar, kolam infinity
+            berpemanas, dan lembah pinus sejauh mata memandang. Hanya untuk Anda
+            dan orang-orang terdekat.
+          </p>
+          <div class="hero__actions reveal" style="--d: 0.75s">
+            <a href="#senja" class="btn btn--solid" data-goto="5"
+              >Cek Tanggal</a
+            >
+            <a href="#fajar" class="btn btn--line" data-goto="1"
+              >Jelajahi Villa</a
+            >
+          </div>
+        </div>
+        <div class="scroll-cue"><span>Gulir untuk masuk</span><i></i></div>
+      </section>
+
+      <!-- 02 — TIBA (sunrise drone approach) -->
+      <section
+        class="chapter"
+        id="fajar"
+        data-chapter="1"
+        data-name="Tiba di Lembah"
+        data-coord="Mendekat · 320 m"
+      >
+        <div class="panel panel--left reveal">
+          <p class="eyebrow">02 — Tiba</p>
+          <h2 class="title">
+            Matahari naik, kabut turun, dan villa ini <em>muncul perlahan.</em>
+          </h2>
+          <p class="body">
+            Berdiri di punggung bukit, dikelilingi kebun teh dan hutan pinus.
+            Sembilan puluh menit dari Jakarta, tapi udaranya terasa seperti di
+            negeri lain.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat">
+            <b data-count="1400">1.400</b><span>mdpl</span
+            ><small>Ketinggian</small>
+          </div>
+          <div class="stat">
+            <b data-count="16">16</b><span>°C</span><small>Udara pagi</small>
+          </div>
+          <div class="stat">
+            <b data-count="2">2</b><span>ha</span><small>Lahan privat</small>
+          </div>
+          <div class="stat">
+            <b data-count="90">90</b><span>mnt</span><small>Dari Jakarta</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — RUANG (interior) -->
+      <section
+        class="chapter"
+        id="ruang"
+        data-chapter="2"
+        data-name="Ruang Keluarga"
+        data-coord="Interior · Lantai 1"
+      >
+        <div class="panel panel--right reveal">
+          <p class="eyebrow">03 — Ruang</p>
+          <h2 class="title">
+            Hangat seperti rumah, <em>lapang</em> seperti alam.
+          </h2>
+          <p class="body">
+            Kayu jati di langit-langit, batu alam di dinding, dan kaca setinggi
+            plafon yang membingkai lembah. Saat malam turun, perapian menyala
+            dan semua orang berkumpul di tengah.
+          </p>
+        </div>
+        <ul class="features reveal">
+          <li><span>Ruang keluarga</span><b>Perapian kayu</b></li>
+          <li><span>Dapur</span><b>Terbuka &amp; lengkap</b></li>
+          <li><span>Meja makan</span><b>Untuk 12 orang</b></li>
+          <li><span>Hiburan</span><b>Vinyl &amp; layar proyektor</b></li>
+        </ul>
+      </section>
+
+      <!-- 04 — ISTIRAHAT (bedroom) -->
+      <section
+        class="chapter"
+        id="istirahat"
+        data-chapter="3"
+        data-name="Kamar Utama"
+        data-coord="Interior · Lantai 2"
+      >
+        <div class="panel panel--left reveal">
+          <p class="eyebrow">04 — Istirahat</p>
+          <h2 class="title">Tidur nyenyak, bangun <em>disambut lembah.</em></h2>
+          <p class="body">
+            Empat kamar dengan linen katun, selimut wol tebal, dan jendela besar
+            menghadap pegunungan. Kamar utama punya bathtub berendam untuk pagi
+            yang tidak terburu-buru.
+          </p>
+        </div>
+        <div class="rooms reveal">
+          <article class="room">
+            <span class="room__no">I</span>
+            <h3>Suite Hakim</h3>
+            <p>King bed · Bathtub · Balkon</p>
+          </article>
+          <article class="room">
+            <span class="room__no">II</span>
+            <h3>Kamar Pinus</h3>
+            <p>King bed · Jendela lembah</p>
+          </article>
+          <article class="room">
+            <span class="room__no">III</span>
+            <h3>Kamar Teh</h3>
+            <p>Twin bed · Taman pribadi</p>
+          </article>
+          <article class="room">
+            <span class="room__no">IV</span>
+            <h3>Loteng</h3>
+            <p>Queen bed · Skylight</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05 — ALAM (outdoor amenities) -->
+      <section
+        class="chapter"
+        id="alam"
+        data-chapter="4"
+        data-name="Alam Terbuka"
+        data-coord="Eksterior · Taman"
+      >
+        <div class="panel panel--right reveal">
+          <p class="eyebrow">05 — Alam Terbuka</p>
+          <h2 class="title">
+            Berenang di antara <em>awan</em> dan pucuk pinus.
+          </h2>
+          <p class="body">
+            Kolam infinity berpemanas, fire pit untuk malam yang panjang, dan
+            jalan setapak menuju kebun teh. Semuanya privat, hanya untuk
+            rombongan Anda.
+          </p>
+        </div>
+        <div class="amenities reveal">
+          <div class="amenity">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 12V5a2 2 0 0 1 4 0M16 12V5a2 2 0 0 0-4 0"
+              /></svg
+            ><span>Kolam infinity berpemanas</span>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7zM5 21l14-3M19 21L5 18"
+              /></svg
+            ><span>Fire pit &amp; BBQ</span>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l4 7h-3l4 6h-4l3 5H8l3-5H7l4-6H8z" /></svg
+            ><span>Jalan setapak hutan pinus</span>
+          </div>
+          <div class="amenity">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 12h18M5 12V8a7 7 0 0 1 14 0v4M7 12v8M17 12v8M4 20h16"
+              /></svg
+            ><span>Gazebo yoga</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 — SENJA (evening aerial, pulling away) -->
+      <section
+        class="chapter chapter--final"
+        id="senja"
+        data-chapter="5"
+        data-name="Senja"
+        data-coord="Menjauh · 480 m"
+      >
+        <div class="farewell reveal">
+          <p class="eyebrow">06 — Senja</p>
+          <h2 class="title title--xl">
+            Datang untuk menginap,<br /><em>pulang membawa tenang.</em>
+          </h2>
+        </div>
+
+        <div class="booking reveal" id="booking">
+          <div class="booking__head">
+            <h3>Reservasi</h3>
+            <p>Mulai <b>Rp 6.500.000</b> / malam · hingga 10 tamu</p>
+          </div>
+          <form class="booking__form" id="bookingForm" novalidate>
+            <label
+              ><span>Check-in</span><input type="date" name="checkin" required
+            /></label>
+            <label
+              ><span>Check-out</span
+              ><input type="date" name="checkout" required
+            /></label>
+            <label
+              ><span>Tamu</span>
+              <select name="guests">
+                <option>2 tamu</option>
+                <option>4 tamu</option>
+                <option selected>6 tamu</option>
+                <option>8 tamu</option>
+                <option>10 tamu</option>
+              </select>
+            </label>
+            <label class="span-2"
+              ><span>Nama</span
+              ><input
+                type="text"
+                name="name"
+                placeholder="Nama lengkap"
+                required
+            /></label>
+            <label
+              ><span>WhatsApp</span
+              ><input type="tel" name="phone" placeholder="08xx" required
+            /></label>
+            <button type="submit" class="btn btn--solid span-3">
+              Cek Ketersediaan
+            </button>
+            <p class="booking__note span-3" id="bookingNote" role="status"></p>
+          </form>
+        </div>
+
+        <footer class="footer">
+          <div class="footer__brand">
+            <span class="nav__mark">H</span> Villa Hakim
+          </div>
+          <div class="footer__cols">
+            <p>Jl. Raya Puncak, Cisarua<br />Bogor, Jawa Barat</p>
+            <p>septianhakim111@gmail.com<br />+6281535400881</p>
+            <p><a href="#kabut" data-goto="0">Kembali ke atas ↑</a></p>
+          </div>
+          <small>© 2026 Villa Hakim. Semua hak dilindungi.</small>
+        </footer>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
